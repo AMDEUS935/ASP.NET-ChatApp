@@ -188,17 +188,17 @@ ORDER BY m.Timestamp DESC;
 
 **1) 필수 조건**
 
--  docker 설치 및 실행  
+-  docker 설치 및 실행
 
-**2) 프로젝트 실행**  
+**2) 프로젝트 실행**
 
-- 터미널에서 docker-compose up --build 입력  
+- 터미널에서 docker-compose up --build 입력
 
 **3) 접속 정보**  
 
 - **Web Client:** `http://localhost:5000`  
 
-- **MySQL DB:** `localhost:3306`   
+- **MySQL DB:** `localhost:3306`
 
   (ID: `root` / PW: `df456258`)
 
