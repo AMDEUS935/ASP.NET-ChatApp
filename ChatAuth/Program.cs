@@ -28,13 +28,10 @@ ServerVersion GetDatabaseVersion(string connString)
 	return new MySqlServerVersion(new Version(8, 0, 45)); // 최종 실패 시 기본값
 }
 
+// 데이터베이스 설정 (DB가 아직 안 떠 있으면 10번까지 기다렸다 재시도 (GetDatabaseVersion))
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 	options.UseMySql(connectionString, GetDatabaseVersion(connectionString)));
 
-builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
-// 데이터베이스 설정
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 // 인증 설정
@@ -65,6 +62,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
